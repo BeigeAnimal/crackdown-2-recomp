@@ -35,6 +35,10 @@ endif()
 
 rexglue_setup_target(crackdown2 GPU_PLUGINS xenos)
 
+# RexLiveless Guide (Xbox LIVE replacement for online co-op and multiplayer)
+include("${CMAKE_CURRENT_SOURCE_DIR}/../thirdparty/rexglue_guide/CMakeLists.txt")
+rexglue_guide_attach(crackdown2)
+
 # Archipelago (src/ap): SHA-256 and TOML from the SDK's third-party tree, nlohmann/json from inja.
 set(CRACKDOWN2_THIRDPARTY "${CMAKE_CURRENT_SOURCE_DIR}/../sdk/thirdparty")
 target_sources(crackdown2 PRIVATE "${CRACKDOWN2_THIRDPARTY}/crypto/sha256.cpp")
